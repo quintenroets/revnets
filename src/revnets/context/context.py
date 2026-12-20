@@ -1,3 +1,4 @@
+from datetime import UTC, datetime
 from functools import cached_property
 from typing import cast
 
@@ -27,8 +28,8 @@ class Context(Context_[Options, Config, None]):
     @property
     def results_path(self) -> Path:
         relative_path = self.output_path.relative_to(Path.config)
-        path = Path.results / relative_path / "results.yaml"
-        path = path.with_nonexistent_name()
+        timestamp = datetime.now(tz=UTC).strftime("%Y-%m-%d %H-%M-%S")
+        path = Path.results / relative_path / f"{timestamp}.yaml"
         return cast("Path", path)
 
     @property
